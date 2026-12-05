@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Вика, лови хорошее настроение! ✿</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;600;700&family=Rubik:wght@400;500;600;700;800;900&display=swap');
+:root{--ink:#33264b;--pink:#ff76ad;--yellow:#ffe27a;--blue:#8de5e2;--lilac:#b8a0ff;--paper:#fffaf0}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);font-family:Rubik,system-ui,sans-serif;background:#f8eaff;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;z-index:-3;background:linear-gradient(135deg,#ffe1ef,#f4e8ff 48%,#ddf8f3)}
+.blob{position:fixed;z-index:-2;border-radius:50%;filter:blur(2px);opacity:.65;animation:blob 13s ease-in-out infinite alternate}
+.blob.one{width:280px;height:280px;background:#ffb4d2;top:10%;left:-100px}
+.blob.two{width:340px;height:340px;background:#b9a7ff;right:-140px;top:48%;animation-delay:-5s}
+.blob.three{width:220px;height:220px;background:#a5eee1;bottom:-80px;left:35%;animation-delay:-8s}
+@keyframes blob{to{transform:translate(50px,-40px) scale(1.18)}}
+nav{width:min(1100px,91%);margin:auto;padding:23px 0;display:flex;justify-content:space-between;align-items:center}
+.logo{font:700 18px Comfortaa;color:#634d8b}.logo span{color:#fa6fa7}
+.pill{background:#ffffffa8;border:1px solid #fff;border-radius:50px;padding:9px 14px;font-size:12px;font-weight:600}
+.hero{width:min(1100px,91%);min-height:77vh;margin:auto;display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:25px;padding:45px 0 75px}
+.kicker{display:inline-block;background:#fff;border:2px solid #fff;padding:10px 15px;border-radius:12px;box-shadow:4px 4px 0 #d9c6f4;font-size:12px;font-weight:800;letter-spacing:.07em;transform:rotate(-2deg)}
+h1{font-size:clamp(54px,8vw,100px);line-height:.95;letter-spacing:-.07em;margin:24px 0 18px;font-weight:900}
+h1 .name{color:#f35f9d;text-shadow:4px 4px 0 #fff,7px 7px 0 #e7c9f8}
+.intro{font-size:17px;line-height:1.7;max-width:510px;color:#625276}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:27px}
+button{font:700 14px Rubik;border:0;border-radius:14px;padding:14px 18px;cursor:pointer;transition:transform .2s,box-shadow .2s}
+button:hover{transform:translateY(-4px) rotate(-1deg)}
+.primary{background:#fa70a8;color:#fff;box-shadow:0 6px 0 #c94f83}
+.secondary{background:#fff;color:#594879;box-shadow:0 6px 0 #d7c7ee}
+.art{height:390px;position:relative;display:grid;place-items:center}
+.sun{width:255px;height:255px;border-radius:48% 52% 43% 57%;background:linear-gradient(140deg,#ffe77e,#ff9cbe);box-shadow:0 25px 70px #eaa5c977;display:grid;place-items:center;font-size:105px;animation:wobble 5s ease-in-out infinite;transform:rotate(-8deg)}
+@keyframes wobble{50%{transform:rotate(8deg) translateY(-13px);border-radius:55% 45% 58% 42%}}
+.sticker{position:absolute;background:#fff;padding:13px 16px;border-radius:14px;font-weight:800;box-shadow:0 9px 22px #795d9b20;animation:float 3s ease-in-out infinite}
+.s1{top:35px;left:0;transform:rotate(-9deg)}.s2{right:0;top:85px;animation-delay:-1s;transform:rotate(8deg)}.s3{bottom:38px;left:8%;animation-delay:-2s;transform:rotate(5deg)}
+@keyframes float{50%{translate:0 -13px}}
+section{width:min(1000px,91%);margin:auto;padding:58px 0}
+.heading{text-align:center}.mini{font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#9a70bd}
+h2{font-size:clamp(30px,5vw,47px);letter-spacing:-.04em;margin:10px 0}
+.sub{color:#78688d;line-height:1.7;max-width:570px;margin:0 auto 30px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
+.card{background:#ffffffc9;border:2px solid #fff;border-radius:22px;padding:23px;box-shadow:0 12px 30px #785a9820;transition:.25s;position:relative;overflow:hidden}
+.card:hover{transform:translateY(-8px) rotate(1deg);box-shadow:0 20px 35px #785a9830}
+.card .emoji{font-size:34px}.card h3{margin:12px 0 8px;font-size:18px}.card p{margin:0;color:#78688d;font-size:14px;line-height:1.6}
+.card:after{content:"✦";position:absolute;right:15px;top:10px;color:#f5a2c2;font-size:22px}
+.game{background:#33264b;color:white;border-radius:28px;padding:34px;text-align:center;position:relative;overflow:hidden;box-shadow:0 18px 45px #4c326b35}
+.game h2{color:#ffe28b}.game p{color:#e1d7ef;line-height:1.6}
+.score{font-size:14px;color:#ffe28b;font-weight:700;margin:14px}
+.catch-area{height:170px;max-width:560px;margin:18px auto 0;background:#ffffff12;border:1px dashed #ffffff55;border-radius:18px;position:relative;overflow:hidden}
+.catch{position:absolute;border:0;background:transparent;font-size:31px;padding:4px;box-shadow:none;animation:drop 3.8s linear forwards}
+@keyframes drop{from{top:-45px;transform:rotate(0)}to{top:180px;transform:rotate(280deg)}}
+.note{max-width:720px;margin:auto;background:#fffdf6;border:2px solid white;border-radius:8px;padding:30px 34px;box-shadow:8px 9px 0 #d7c4ef;transform:rotate(-1deg);position:relative}
+.note:before{content:"ЗАПИСКА";position:absolute;right:17px;top:15px;font-size:10px;letter-spacing:.15em;color:#d18eaf;font-weight:800}
+.note p{font-size:17px;line-height:1.85;margin:18px 0 0}
+.signature{font:700 22px Comfortaa;color:#e65d97;text-align:right;margin-top:20px}
+footer{text-align:center;padding:35px 15px 48px;color:#78688d;font-size:12px}
+footer strong{color:#e65d97}
+#pop{position:fixed;inset:0;display:none;place-items:center;background:#33264b88;z-index:10;padding:20px}
+#pop.show{display:grid}
+.modal{background:#fffaf0;padding:30px;border-radius:25px;max-width:420px;text-align:center;box-shadow:0 20px 60px #20142e55;animation:pop .35s cubic-bezier(.2,1.5,.5,1)}
+@keyframes pop{from{transform:scale(.6) rotate(-8deg);opacity:0}to{transform:scale(1);opacity:1}}
+.modal .big{font-size:54px}.modal h3{font-size:24px;margin:10px}.modal p{line-height:1.6;color:#76678a}
+.confetti{position:fixed;z-index:20;pointer-events:none;font-size:20px;animation:confetti 1.4s ease-out forwards}
+@keyframes confetti{to{transform:translate(var(--dx),var(--dy)) rotate(500deg);opacity:0}}
+@media(max-width:720px){.hero{grid-template-columns:1fr;text-align:center;padding-top:35px}.intro{margin:auto}.actions{justify-content:center}.art{height:300px}.sun{width:205px;height:205px;font-size:82px}.s1{left:4%}.s2{right:2%}.grid{grid-template-columns:1fr}.card{padding:21px}.game{padding:25px 17px}section{padding:43px 0}nav{gap:10px}.pill{font-size:10px}}
+</style>
+</head>
+<body>
+<div class="blob one"></div><div class="blob two"></div><div class="blob three"></div>
+<nav><div class="logo">✿ little <span>happy</span> page</div><div class="pill">сделано специально для Вики ♡</div></nav>
+
+<header class="hero">
+ <div>
+  <div class="kicker">✦ ВНИМАНИЕ: ЗДЕСЬ ЖИВЁТ ХОРОШЕЕ НАСТРОЕНИЕ</div>
+  <h1>Эй, <span class="name">Вика!</span></h1>
+  <p class="intro">Я тут кое-что придумал. Это не просто страничка, а маленький островок позитива, смешных сюрпризов и хороших слов. Заходи, тут всё для тебя! 🌈</p>
+  <div class="actions"><button class="primary" onclick="document.getElementById('surprises').scrollIntoView({behavior:'smooth'})">Погнали смотреть ↓</button><button class="secondary" onclick="party()">Устроить хаос ✨</button></div>
+ </div>
+ <div class="art"><div class="sun">🧸</div><div class="sticker s1">ты классная! ☆</div><div class="sticker s2">улыбнись :)</div><div class="sticker s3">+100 к настроению</div></div>
+</header>
+
+<section id="surprises">
+ <div class="heading"><div class="mini">✿ коллекция хорошего</div><h2>Немного фактов о тебе</h2><p class="sub">Тут собраны вещи, которые хочется пожелать хорошему другу. Выбирай любую карточку — они все с добрым смыслом.</p></div>
+ <div class="grid">
+  <article class="card"><div class="emoji">🍓</div><h3>Побольше вкусняшек</h3><p>Чтобы чай был вкусным, настроение — отличным, а день — чуточку слаще.</p></article>
+  <article class="card"><div class="emoji">🎧</div><h3>Музыки погромче</h3><p>Пусть чаще попадаются песни, которые хочется слушать на повторе.</p></article>
+  <article class="card"><div class="emoji">🦋</div><h3>Меньше переживаний</h3><p>Пусть проблемы решаются, планы сбываются, а рядом будут хорошие люди.</p></article>
+ </div>
+</section>
+
+<section>
+ <div class="game">
+  <div class="mini" style="color:#cdbbff">МИНИ-ИГРА</div>
+  <h2>Поймай настроение! 🍬</h2>
+  <p>Нажми кнопку и лови падающие звёздочки. Посмотрим, сколько успеешь собрать за 10 секунд!</p>
+  <div class="score" id="score">Собрано: 0 · Время: 10</div>
+  <button class="primary" onclick="startGame()">Начать игру ▶</button>
+  <div class="catch-area" id="area"><span style="position:absolute;inset:0;display:grid;place-items:center;color:#ffffff66;font-size:13px" id="hint">Здесь появятся звёздочки ⭐</span></div>
+ </div>
+</section>
+
+<section>
+ <div class="heading"><div class="mini">✉️ личная записка</div><h2>От кого этот сайт?</h2></div>
+ <div class="note">
+  <p>Вика, этот небольшой сайт сделал Егорка специально для тебя! Просто чтобы поднять настроение и напомнить: ты хороший друг, и пусть у тебя будет побольше счастливых моментов, весёлых дней и поводов смеяться. Не грусти, сияй и оставайся собой! 💗</p>
+  <div class="signature">— Егорка ✿</div>
+ </div>
+</section>
+
+<footer>сайт собран с хорошим настроением <strong>Егоркой</strong> · для подруги Вики ♡</footer>
+<div id="pop"><div class="modal"><div class="big">🎉</div><h3>Ура, Вика!</h3><p>Ты открыла секретный бонус: пусть сегодня случится что-нибудь очень приятное. От Егорки — порция хорошего настроения! 💖</p><button class="primary" onclick="closePop()">Класс! 💗</button></div></div>
+<script>
+function party(){
+ const bits=['💖','🌸','⭐','🍓','✨','🦋','🎀','🍬'];
+ for(let i=0;i<55;i++){let e=document.createElement('span');e.className='confetti';e.textContent=bits[Math.floor(Math.random()*bits.length)];e.style.left=(Math.random()*100)+'vw';e.style.top=(Math.random()*70+10)+'vh';e.style.setProperty('--dx',(Math.random()*260-130)+'px');e.style.setProperty('--dy',(Math.random()*280+80)+'px');document.body.appendChild(e);setTimeout(()=>e.remove(),1500)}
+ document.getElementById('pop').classList.add('show');
+}
+function closePop(){document.getElementById('pop').classList.remove('show')}
+let score=0,time=10,gameTimer=null,spawnTimer=null,playing=false;
+function startGame(){
+ if(playing)return;playing=true;score=0;time=10;
+ const area=document.getElementById('area');area.innerHTML='';updateScore();
+ spawnTimer=setInterval(()=>{
+  if(!playing)return;
+  const b=document.createElement('button');b.className='catch';b.textContent=['⭐','💗','🍬','🌸'][Math.floor(Math.random()*4)];
+  b.style.left=(Math.random()*88)+'%';b.style.animationDuration=(2.7+Math.random()*1.5)+'s';
+  b.onclick=()=>{if(!playing)return;score++;updateScore();b.remove()};
+  area.appendChild(b);setTimeout(()=>b.remove(),4500);
+ },520);
+ gameTimer=setInterval(()=>{time--;updateScore();if(time<=0)endGame()},1000);
+}
+function updateScore(){document.getElementById('score').textContent='Собрано: '+score+' · Время: '+time}
+function endGame(){
+ playing=false;clearInterval(gameTimer);clearInterval(spawnTimer);
+ document.getElementById('area').innerHTML='<span style="display:grid;place-items:center;height:100%;color:#fff;font-size:16px;padding:15px">Игра окончена! Ты собрала '+score+' шт. ⭐</span>';
+ document.getElementById('score').textContent='Результат: '+score+' ⭐';
+}
+</script>
+</body>
+</html>
